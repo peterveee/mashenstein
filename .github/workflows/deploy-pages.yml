@@ -25,20 +25,30 @@ jobs:
   #
   # The browser suites are on demand (see tests/run-all.js) — they cost minutes, most of
   # it tests/voices.js rendering every preset in the catalogue — so only the weekly
-  # scheduled run pays for them, which keeps a browser-side regression from sitting
+  # scheduled run (and a manual one) pays for them, which keeps a browser-side regression from sitting
   # undiscovered forever.
+  #
+  # Pinned to 24.04, not ubuntu-latest: when latest moved to 26.04 (between the 1 and 8 Nov
+  # 2026 weekly runs) Playwright's WebKit build crashed on every page load there, failing
+  # every WebKit suite. Move this on once Playwright's WebKit runs on the newer image.
   test:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     env:
-      FULL_TESTS: ${{ github.event_name == 'schedule' }}
+      # A manual run gets the full suite too, so a fix to it can be checked the same day
+      # rather than at the next Sunday run.
+      FULL_TESTS: ${{ github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' }}
     steps:
       - name: Check out repository
         uses: actions/checkout@v5
 
+      # Node 26, the version the Mac renders on, not 22. tests/tngr2-dsp-parity.js demands
+      # the Node renderer and Chromium's worklet agree to the bit, and they run the same
+      # Math.sin/tan/pow through V8: under Node 22's much older V8 one sample at 44.1 kHz
+      # came out a float32 step apart on every weekly run; on the Mac, under Node 26, it matches.
       - name: Set up Node.js
         uses: actions/setup-node@v5
         with:
-          node-version: 22
+          node-version: 26
           cache: npm
 
       - name: Install dependencies
@@ -52,9 +62,9 @@ jobs:
         uses: actions/cache@v4
         with:
           path: ~/.cache/ms-playwright
-          # Playwright pins its browser build to the package version, so the lockfile
-          # is the cache key: bumping playwright fetches a matching browser.
-          key: playwright-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+          # Playwright pins its browser build to the package version and the OS image, so
+          # both are in the key: bumping either fetches a matching browser.
+          key: playwright-ubuntu-24.04-${{ hashFiles('package-lock.json') }}
 
       # Chromium for the renderer, WebKit for tests/audio-leaks.js — the audio audit
       # measures in the engine the iPad runs. Re-run even on a cache hit: the download

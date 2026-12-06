@@ -92,6 +92,7 @@ import * as BRAHMS_LULLABY_ITALO from './brahms-lullaby-italo.js';
 import * as BRAHMS_LULLABY_JUNGLE from './brahms-lullaby-jungle.js';
 import * as BRAHMS_LULLABY_SYNTHWAVE from './brahms-lullaby-synthwave.js';
 import * as BRAHMS_LULLABY_TRIPHOP from './brahms-lullaby-triphop.js';
+import * as BUTTER_BEATS from './butter-beats.js';
 import * as CARDBOARD_8BIT from './cardboard-8bit.js';
 import * as CARDBOARD_KINGDOM_BANGER_COPY from './cardboard-kingdom-banger-copy.js';
 import * as CASTLE from './castle.js';
@@ -454,6 +455,7 @@ export const IMPORTED_BY_ID = {
   "brahms-lullaby-jungle": { bank: BRAHMS_LULLABY_JUNGLE.bank, title: BRAHMS_LULLABY_JUNGLE.title, group: "imported", writable: true, banger: BRAHMS_LULLABY_JUNGLE.banger },
   "brahms-lullaby-synthwave": { bank: BRAHMS_LULLABY_SYNTHWAVE.bank, title: BRAHMS_LULLABY_SYNTHWAVE.title, group: "imported", writable: true, banger: BRAHMS_LULLABY_SYNTHWAVE.banger },
   "brahms-lullaby-triphop": { bank: BRAHMS_LULLABY_TRIPHOP.bank, title: BRAHMS_LULLABY_TRIPHOP.title, group: "imported", writable: true, banger: BRAHMS_LULLABY_TRIPHOP.banger },
+  "butter-beats": { bank: BUTTER_BEATS.bank, title: BUTTER_BEATS.title, group: "imported", writable: true },
   "cardboard-8bit": { bank: CARDBOARD_8BIT.bank, title: CARDBOARD_8BIT.title, group: "alternate", writable: true, alternateOf: "cardboard" },
   "cardboard-kingdom-banger-copy": { bank: CARDBOARD_KINGDOM_BANGER_COPY.bank, title: CARDBOARD_KINGDOM_BANGER_COPY.title, group: "copy", writable: true },
   "castle": { bank: CASTLE.bank, title: CASTLE.title, group: "imported", writable: true },
