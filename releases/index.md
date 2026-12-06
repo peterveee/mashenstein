@@ -44,3 +44,4 @@ Written by `tools/archive-release.js` on every push to `main`. Do not edit by ha
 | 2026-11-10 | `5e02394` | [2026-11-10-5e02394.html](2026-11-10-5e02394.html) | Move the music videos to their own repo; retire the lyric-video CLI |
 | 2026-11-15 | `75b1fb2` | [2026-11-15-75b1fb2.html](2026-11-15-75b1fb2.html) | Archive asset gallery 5e02394 |
 | 2026-11-22 | `1c3f474` | [2026-11-22-1c3f474.html](2026-11-22-1c3f474.html) | Archive asset gallery 75b1fb2 |
+| 2026-11-29 | `118f773` | [2026-11-29-118f773.html](2026-11-29-118f773.html) | Archive asset gallery 1c3f474 |
