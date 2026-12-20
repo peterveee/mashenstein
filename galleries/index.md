@@ -43,3 +43,4 @@ landscape side by side. It is a live snapshot, regenerated on demand with
 | 2026-11-29 | `0553d44` | [2026-11-29-0553d44.html](2026-11-29-0553d44.html) | [bake-offs](2026-11-29-0553d44-lab.html) | Archive published build 1c3f474 |
 | 2026-12-06 | `fad5fe9` | [2026-12-06-fad5fe9.html](2026-12-06-fad5fe9.html) | [bake-offs](2026-12-06-fad5fe9-lab.html) | Archive published build 118f773 |
 | 2026-12-13 | `c465bae` | [2026-12-13-c465bae.html](2026-12-13-c465bae.html) | [bake-offs](2026-12-13-c465bae-lab.html) | Archive published build cf1fc33 |
+| 2026-12-20 | `a47a905` | [2026-12-20-a47a905.html](2026-12-20-a47a905.html) | [bake-offs](2026-12-20-a47a905-lab.html) | Archive published build e512212 |
